@@ -1,0 +1,24 @@
+name: Render 4-in-1 Reel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-mp4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python deps & FFmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install pillow
+
+      - name: Render 4-in-1 MP4
+        run: python make_4in1.py
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-4in1-mp4
+          path: output_4in1.mp4
